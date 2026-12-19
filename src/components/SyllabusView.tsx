@@ -8,7 +8,9 @@ import {
   Search,
 } from 'lucide-react';
 import { SYLLABUS_ELEMENTS } from '../data/syllabusData';
+import { ROMAN_URDU_ELEMENTS } from '../data/romanUrduMentorData';
 import { InteractiveDiagram } from './InteractiveDiagrams';
+import { MentorNoteBox } from './MentorNoteBox';
 import { SubTopicMasteryPanel } from './SubTopicMasteryPanel';
 import type {
   AppProgressState,
@@ -274,6 +276,14 @@ export function SyllabusView({
                       </div>
                     </div>
 
+                    {ROMAN_URDU_ELEMENTS[el.id] && (
+                      <MentorNoteBox
+                        language={instructorLanguage}
+                        title={`Ustad / HSE Mentor Overview (Roman Urdu) · Element ${el.number}`}
+                        note={ROMAN_URDU_ELEMENTS[el.id]}
+                      />
+                    )}
+
                     {el.diagramType && (
                       <InteractiveDiagram type={el.diagramType} learnerMode={learnerMode} />
                     )}
@@ -382,19 +392,33 @@ export function SyllabusView({
                                   })}
                                 </div>
                                 {submitted && (
-                                  <p
-                                    className={`text-xs leading-relaxed ${
-                                      picked === q.correctIndex ? 'text-emerald-700' : 'text-red-700'
-                                    }`}
-                                  >
-                                    {picked === q.correctIndex
-                                      ? learnerMode === 'beginner'
-                                        ? q.beginnerFeedback
-                                        : q.proFeedback
-                                      : `Not quite. Correct answer: "${q.options[q.correctIndex]}". ${
-                                          learnerMode === 'beginner' ? q.beginnerFeedback : q.proFeedback
-                                        }`}
-                                  </p>
+                                  <div className="space-y-2">
+                                    <p
+                                      className={`text-xs leading-relaxed ${
+                                        picked === q.correctIndex ? 'text-emerald-700' : 'text-red-700'
+                                      }`}
+                                    >
+                                      {picked === q.correctIndex
+                                        ? learnerMode === 'beginner'
+                                          ? q.beginnerFeedback
+                                          : q.proFeedback
+                                        : `Not quite. Correct answer: "${q.options[q.correctIndex]}". ${
+                                            learnerMode === 'beginner' ? q.beginnerFeedback : q.proFeedback
+                                          }`}
+                                    </p>
+                                    {ROMAN_URDU_ELEMENTS[el.id] && (
+                                      <MentorNoteBox
+                                        language={instructorLanguage}
+                                        title={`Ustad Check Note (Roman Urdu) · Q${qIdx + 1}`}
+                                        note={
+                                          picked === q.correctIndex
+                                            ? `Shabash! Bilkul sahi jawab chuna. ${ROMAN_URDU_ELEMENTS[el.id]}`
+                                            : `Koi baat nahi — sahih jawab "${q.options[q.correctIndex]}" hai. ${ROMAN_URDU_ELEMENTS[el.id]}`
+                                        }
+                                        compact
+                                      />
+                                    )}
+                                  </div>
                                 )}
                               </div>
                             );

@@ -215,6 +215,21 @@ export default function App() {
           onOpenSettings={() => setSettingsModalOpen(true)}
         />
 
+        {instructorLanguage === 'roman-urdu' && (
+          <div className="no-print border-b border-sky-200 bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#0284C7] px-4 sm:px-6 lg:px-8 py-1.5 text-[11px] sm:text-xs text-white flex flex-wrap items-center justify-between gap-2">
+            <span className="font-medium">
+              <strong className="text-sky-200">Roman Urdu Mentor: ON</strong> — Official NEBOSH terms English mein rahenge, aur har screen par Ustad guide note show hoga.
+            </span>
+            <button
+              type="button"
+              onClick={() => handleChangeLanguage('en')}
+              className="rounded border border-white/30 bg-white/10 hover:bg-white/20 px-2 py-0.5 text-[11px] font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Switch to English Only
+            </button>
+          </div>
+        )}
+
         {toastMessage && (
           <div className="no-print fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-emerald-200 bg-white shadow-lg px-4 py-3 text-xs text-[#0F172A] flex items-start gap-2.5">
             <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -234,6 +249,7 @@ export default function App() {
             <DashboardView
               progress={progress}
               learnerMode={progress.learnerMode}
+              instructorLanguage={instructorLanguage}
               onNavigate={setActiveTab}
               onJumpToElement={handleJumpToElement}
               onOpenHistory={() => setHistoryModalOpen(true)}
@@ -282,7 +298,12 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'vault' && <VaultView learnerMode={progress.learnerMode} />}
+          {activeTab === 'vault' && (
+            <VaultView
+              learnerMode={progress.learnerMode}
+              instructorLanguage={instructorLanguage}
+            />
+          )}
         </main>
       </div>
 

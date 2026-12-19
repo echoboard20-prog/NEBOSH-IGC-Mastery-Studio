@@ -10,11 +10,14 @@ import {
 import { SYLLABUS_ELEMENTS } from '../data/syllabusData';
 import { computeReadinessMetrics } from '../data/masteryData';
 import { EXAM_SCENARIOS } from '../data/examData';
-import type { AppProgressState, LearnerMode, NavTab } from '../types';
+import { ROMAN_URDU_DASHBOARD_NOTE } from '../data/romanUrduMentorData';
+import { MentorNoteBox } from './MentorNoteBox';
+import type { AppProgressState, InstructorLanguage, LearnerMode, NavTab } from '../types';
 
 interface DashboardViewProps {
   progress: AppProgressState;
   learnerMode: LearnerMode;
+  instructorLanguage: InstructorLanguage;
   onNavigate: (tab: NavTab) => void;
   onJumpToElement: (elementId: string) => void;
   onOpenHistory: () => void;
@@ -25,6 +28,7 @@ const HERO_IMAGE = '/src/assets/images/hero_safety_engineering_1797707988628.jpg
 export function DashboardView({
   progress,
   learnerMode,
+  instructorLanguage,
   onNavigate,
   onJumpToElement,
   onOpenHistory,
@@ -176,6 +180,12 @@ export function DashboardView({
           </div>
         </div>
       </section>
+
+      <MentorNoteBox
+        language={instructorLanguage}
+        title="Ustad / HSE Mentor Note (Roman Urdu) · Study Roadmap"
+        note={ROMAN_URDU_DASHBOARD_NOTE}
+      />
 
       {/* 5-Card Progress Overview Strip */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4" aria-label="Study progress metrics">

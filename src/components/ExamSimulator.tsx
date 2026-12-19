@@ -26,7 +26,10 @@ import {
   X,
 } from 'lucide-react';
 import { COMMAND_WORD_TRAINER, COMMAND_WORDS, EXAM_SCENARIOS } from '../data/examData';
-import { gradeExamAnswerLocal } from '../services/localGraderService';
+import {
+  buildExamRomanUrduFeedback,
+  gradeExamAnswerLocal,
+} from '../services/localGraderService';
 import { ROMAN_URDU_COMMAND_WORDS } from '../data/romanUrduMentorData';
 import type {
   AiGradeResult,
@@ -1301,11 +1304,14 @@ export function ExamSimulator({
                       </p>
                     </div>
 
-                    {activeAiGrade.romanUrduFeedback && (
+                    {instructorLanguage === 'roman-urdu' && (
                       <MentorNoteBox
                         language={instructorLanguage}
-                        title="Examiner Coach Feedback (Roman Urdu)"
-                        note={activeAiGrade.romanUrduFeedback}
+                        title="Roman Urdu Examiner Mentor Feedback"
+                        note={
+                          activeAiGrade.romanUrduFeedback ||
+                          buildExamRomanUrduFeedback(activeTask, activeAiGrade)
+                        }
                       />
                     )}
                   </div>

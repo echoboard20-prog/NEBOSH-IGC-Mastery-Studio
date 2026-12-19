@@ -11,6 +11,7 @@ import type {
 
 export const STORAGE_KEY = 'nebosh_igc_mastery_studio_v1';
 export const PASSCODE_STORAGE_KEY = 'nebosh_passcode_unlocked';
+export const INSTRUCTOR_LANG_STORAGE_KEY = 'nebosh_instructor_language';
 export const STUDIO_PASSCODE = '6400';
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
@@ -34,6 +35,26 @@ export function setPasscodeUnlocked(unlocked: boolean): void {
     } else {
       window.localStorage.removeItem(PASSCODE_STORAGE_KEY);
     }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function getStoredInstructorLanguage(): InstructorLanguage | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const val = window.localStorage.getItem(INSTRUCTOR_LANG_STORAGE_KEY);
+    if (val === 'roman-urdu' || val === 'en') return val;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredInstructorLanguage(language: InstructorLanguage): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(INSTRUCTOR_LANG_STORAGE_KEY, language);
   } catch {
     // Ignore storage errors
   }
@@ -151,9 +172,16 @@ export function getDefaultState(): AppProgressState {
 
 function normalizeState(parsed: Partial<AppProgressState>): AppProgressState {
   const defaults = getDefaultState();
+  const explicitLang = getStoredInstructorLanguage();
+  const resolvedLang: InstructorLanguage =
+    parsed.instructorLanguage === 'roman-urdu'
+      ? 'roman-urdu'
+      : parsed.instructorLanguage === 'en'
+      ? 'en'
+      : explicitLang ?? 'en';
   return {
     learnerMode: parsed.learnerMode === 'pro' ? 'pro' : 'beginner',
-    instructorLanguage: parsed.instructorLanguage === 'roman-urdu' ? 'roman-urdu' : 'en',
+    instructorLanguage: resolvedLang,
     completedSubTopics: Array.isArray(parsed.completedSubTopics)
       ? parsed.completedSubTopics
       : defaults.completedSubTopics,
@@ -224,13 +252,24 @@ export function loadProgress(): AppProgressState {
   if (typeof window === 'undefined') return getDefaultState();
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
+    const explicitLang = getStoredInstructorLanguage();
     if (!raw) {
-      const initial = getDefaultState();
+      const initial: AppProgressState = {
+        ...getDefaultState(),
+        instructorLanguage: explicitLang ?? 'en',
+      };
+      setStoredInstructorLanguage(initial.instructorLanguage ?? 'en');
       saveProgress(initial);
       return initial;
     }
     const parsed = JSON.parse(raw) as Partial<AppProgressState>;
-    const updated = computeUpdatedStreak(normalizeState(parsed));
+    const normalized = normalizeState(parsed);
+    if (explicitLang) {
+      normalized.instructorLanguage = explicitLang;
+    } else {
+      setStoredInstructorLanguage(normalized.instructorLanguage ?? 'en');
+    }
+    const updated = computeUpdatedStreak(normalized);
     saveProgress(updated);
     return updated;
   } catch {
@@ -260,6 +299,7 @@ export function updateInstructorLanguage(
   language: InstructorLanguage
 ): AppProgressState {
   const next = { ...state, instructorLanguage: language };
+  setStoredInstructorLanguage(language);
   saveProgress(next);
   return next;
 }
@@ -470,6 +510,7 @@ export function importProgressJson(rawJson: string): AppProgressState {
     throw new Error('Invalid backup file format. Expected a NEBOSH IGC JSON backup object.');
   }
   const normalized = normalizeState(parsed as Partial<AppProgressState>);
+  setStoredInstructorLanguage(normalized.instructorLanguage ?? 'en');
   saveProgress(normalized);
   return normalized;
 }
@@ -494,6 +535,7 @@ export function resetAllProgress(): AppProgressState {
     lastActiveDate: todayISO(),
     totalStudySessions: 1,
   };
+  setStoredInstructorLanguage('en');
   saveProgress(fresh);
   return fresh;
 }

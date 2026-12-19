@@ -291,20 +291,15 @@ export function gradeExamAnswerLocal(req: GradeExamRequest): AiGradeResult {
     learnerMode === 'pro' ? task.modelAnswerPro : task.modelAnswerBeginner;
 
   // Build dynamic Roman Urdu Mentor coaching
-  let romanUrduFeedback = '';
-  if (instructorLanguage === 'roman-urdu') {
-    const pct = Math.round((marksAwarded / Math.max(1, task.marks)) * 100);
-    const cmdNote = ROMAN_URDU_COMMAND_WORDS[task.commandWord] ?? '';
-    const customTaskTip = task.mentorFeedbackRomanUrdu ? ` ${task.mentorFeedbackRomanUrdu}` : '';
-
-    if (pct >= 75) {
-      romanUrduFeedback = `Shabash! Aap ne is task mein ${marksAwarded}/${task.marks} marks (${pct}% — Distinction level) haasil kiye. Aap ne scenario facts (${matchedAnchors.slice(0, 3).join(', ') || 'exact points'}) achhi tarah jore hain.${customTaskTip} ${adjustedMissed.length > 0 ? 'Bas upar wale 1–2 missing points add karein to 100% pakka ho jayega.' : ''}`;
-    } else if (pct >= 45) {
-      romanUrduFeedback = `Achhi koshish! Aap ka score ${marksAwarded}/${task.marks} (${pct}% — Pass level) hai. ${copyPasteFlag ? 'Sabse bada masla: jawab generic (kitabi) lag raha hai — worker ka naam, tareekh, aur equipment lazmi likhein! ' : ''}${cmdNote}${customTaskTip} Upar "Missed Points" parh kar unhein bullet points mein dobara likh kar score barhayein.`;
-    } else {
-      romanUrduFeedback = `Himmat na haarein! Abhi score ${marksAwarded}/${task.marks} (${pct}%) hai, magar aap asaani se Pass/Distinction tak pohanch sakte hain. ${copyPasteFlag ? 'Khali textbook definitions na likhein — case study ke exact naam, incident dates, aur lapses quote karein. ' : ''}${cmdNote}${customTaskTip} Neeche diya hua Distinction Model Answer parh kar 3–4 naye points apne alfaz mein dobara try karein.`;
-    }
-  }
+  const romanUrduFeedback =
+    instructorLanguage === 'roman-urdu'
+      ? buildExamRomanUrduFeedback(task, {
+          marksAwarded,
+          maxMarks: task.marks,
+          copyPasteFlag,
+          missedPoints: adjustedMissed,
+        })
+      : '';
 
   return {
     marksAwarded,
@@ -317,6 +312,40 @@ export function gradeExamAnswerLocal(req: GradeExamRequest): AiGradeResult {
     romanUrduFeedback,
     gradedAt: new Date().toISOString(),
   };
+}
+
+/**
+ * Generates live Roman Urdu Examiner Mentor feedback for any graded GIC1/IG1 task
+ * (works even when the task was originally graded in English-only mode).
+ */
+export function buildExamRomanUrduFeedback(
+  task: ExamTask,
+  grade: Pick<AiGradeResult, 'marksAwarded' | 'maxMarks' | 'copyPasteFlag' | 'missedPoints'>
+): string {
+  const max = Math.max(1, grade.maxMarks || task.marks);
+  const pct = Math.round((grade.marksAwarded / max) * 100);
+  const cmdNote = ROMAN_URDU_COMMAND_WORDS[task.commandWord] ?? '';
+  const customTaskTip = task.mentorFeedbackRomanUrdu ? ` ${task.mentorFeedbackRomanUrdu}` : '';
+
+  if (pct >= 75) {
+    return `Shabash! Aap ne "${task.title}" mein ${grade.marksAwarded}/${max} marks (${pct}% — Distinction level) haasil kiye. Aap ne scenario facts achhi tarah jore hain.${customTaskTip} ${
+      grade.missedPoints.length > 0
+        ? 'Bas upar wale 1–2 missing points add karein to 100% pakka ho jayega.'
+        : 'Behtareen tayari — aglay task par chalte hain!'
+    }`;
+  }
+  if (pct >= 45) {
+    return `Achhi koshish! Aap ka score ${grade.marksAwarded}/${max} (${pct}% — Pass level) hai. ${
+      grade.copyPasteFlag
+        ? 'Sabse bada masla: jawab generic (kitabi) lag raha hai — worker ka naam, tareekh, aur equipment lazmi likhein! '
+        : ''
+    }${cmdNote}${customTaskTip} Upar "Missed Points" parh kar unhein bullet points mein dobara likh kar score barhayein.`;
+  }
+  return `Himmat na haarein! Abhi score ${grade.marksAwarded}/${max} (${pct}%) hai, magar aap asaani se Pass/Distinction tak pohanch sakte hain. ${
+    grade.copyPasteFlag
+      ? 'Khali textbook definitions na likhein — case study ke exact naam, incident dates, aur lapses quote karein. '
+      : ''
+  }${cmdNote}${customTaskTip} Neeche diya hua Distinction Model Answer parh kar 3–4 naye points apne alfaz mein dobara try karein.`;
 }
 
 /**
@@ -580,9 +609,11 @@ export function auditIg2AssessmentLocal(
 
   const romanUrduFeedback =
     instructorLanguage === 'roman-urdu'
-      ? predictedOutcome === 'Pass'
-        ? `Shabash! Aap ka GIC2 Risk Assessment audit score ${totalScore}/60 hai (Pass mark 36/60 se upar!). ${referralRisks.length > 0 ? `Bas ${referralRisks.length} chhota sa referral warning (${referralRisks[0]}) zaroor theek kar lein taake 100% safe Pass mile.` : 'Koi bada referral risk nahi mila — ab Official Print / PDF report nikal kar final proofread kar lein!'}`
-        : `Dhyan dein (Referral Alert): Abhi score ${totalScore}/60 hai. ${!live.hasTenHazards ? 'Sab se pehle kam az kam 10 serious hazards poore karein! ' : ''}${!live.hasFiveCategories ? 'Kam az kam 5 alag categories cover karein! ' : ''}${live.personalNameWarnings.length > 0 ? 'Asli naamon ki jagah Job Titles likhein! ' : ''}${live.allFiveByFive ? 'Har row ko 5×5 = 25 mat rakhein — realistic rating dein! ' : ''}${p3Score < 10 ? 'Part 3 mein har Top 3 action ke Moral, Legal, Financial aur L×S reasons mukammal likhein. ' : ''}Upar diye gaye "Priority Fixes" complete karke dobara audit chalayein!`
+      ? buildIg2RomanUrduFeedback(doc, {
+          totalScore,
+          predictedOutcome,
+          referralRisks,
+        })
       : '';
 
   return {
@@ -608,4 +639,30 @@ export function auditIg2AssessmentLocal(
     romanUrduFeedback,
     auditedAt: new Date().toISOString(),
   };
+}
+
+/**
+ * Generates live Roman Urdu Examiner Mentor feedback for any GIC2/IG2 audit
+ * (works even when the audit was originally run in English-only mode).
+ */
+export function buildIg2RomanUrduFeedback(
+  doc: RiskAssessmentDoc,
+  audit: Pick<Ig2AuditResult, 'totalScore' | 'predictedOutcome' | 'referralRisks'>
+): string {
+  const live = evaluateIg2LiveChecks(doc);
+  if (audit.predictedOutcome === 'Pass') {
+    return `Shabash! Aap ka GIC2 Risk Assessment audit score ${audit.totalScore}/60 hai (Pass mark 36/60 se upar!). ${
+      audit.referralRisks.length > 0
+        ? `Bas ${audit.referralRisks.length} chhota sa referral warning (${audit.referralRisks[0]}) zaroor theek kar lein taake 100% safe Pass mile.`
+        : 'Koi bada referral risk nahi mila — ab Official Print / PDF report nikal kar final proofread kar lein!'
+    }`;
+  }
+  const tips: string[] = [];
+  if (!live.hasTenHazards) tips.push('Sab se pehle kam az kam 10 serious hazards poore karein!');
+  if (!live.hasFiveCategories) tips.push('Kam az kam 5 alag categories cover karein!');
+  if (live.personalNameWarnings.length > 0) tips.push('Asli naamon ki jagah Job Titles likhein!');
+  if (live.allFiveByFive) tips.push('Har row ko 5×5 = 25 mat rakhein — realistic rating dein!');
+  if (!live.residualNeverHigher) tips.push('Residual L×S hamesha Initial L×S se kam ya barabar rakhein!');
+  if (live.part3CompleteCount < 3) tips.push('Part 3 mein har Top 3 action ke Moral, Legal, Financial aur L×S reasons mukammal likhein.');
+  return `Dhyan dein (Referral Alert): Abhi score ${audit.totalScore}/60 hai (Pass mark 36/60). ${tips.join(' ')} Upar diye gaye "Priority Fixes" complete karke dobara audit chalayein!`;
 }

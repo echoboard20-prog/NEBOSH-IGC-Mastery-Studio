@@ -257,6 +257,15 @@ export function SubTopicMasteryPanel({
             </span>
           </div>
 
+          {!flipped && mentorNote && (
+            <MentorNoteBox
+              language={instructorLanguage}
+              title={`Ustad Flashcard Hint (Roman Urdu) · ${subTopic.code}`}
+              note="Card click karke jawab aur Roman Urdu shortcut dekhein — official English keyword lazmi yaad rakhein."
+              compact
+            />
+          )}
+
           {/* Flip Card Surface */}
           <button
             type="button"
@@ -373,6 +382,14 @@ export function SubTopicMasteryPanel({
           <div className="text-xs text-slate-600">
             Write your bullet-point answer first, then reveal the RRC model answer and tick each rubric point you matched.
           </div>
+          {mentorNote && (
+            <MentorNoteBox
+              language={instructorLanguage}
+              title={`Ustad Study Question Tip (Roman Urdu) · ${subTopic.code}`}
+              note={mentorNote.rubricTip}
+              compact
+            />
+          )}
           {pack.studyQuestions.map((sq, idx) => {
             const answer = progress.studyDrillAnswers[sq.id] ?? '';
             const revealed = Boolean(revealedDrills[sq.id]);
@@ -542,6 +559,14 @@ export function SubTopicMasteryPanel({
       {/* TAB 4: MINI-SCENARIO SPOTTER (FRESHER BRIDGE) */}
       {activeTab === 'scenario' && (
         <div className="space-y-5 max-w-3xl">
+          {mentorNote && (
+            <MentorNoteBox
+              language={instructorLanguage}
+              title={`Ustad Spotter Tip (Roman Urdu) · ${subTopic.code}`}
+              note="Scenario ko ghaur se parhein, phir sahi option chunein — neeche Ustad ki Roman Urdu explanation khud aa jayegi."
+              compact
+            />
+          )}
           {pack.scenarios.map((sc) => {
             const result = progress.scenarioSpotterResults[sc.id];
             const picked = result?.selectedIndex;

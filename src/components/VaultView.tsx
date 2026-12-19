@@ -6,16 +6,19 @@ import {
   LEGAL_LIMITS_VAULT,
   SAFETY_SIGNS_VAULT,
 } from '../data/vaultData';
+import { ROMAN_URDU_VAULT_TABS } from '../data/romanUrduMentorData';
+import { MentorNoteBox } from './MentorNoteBox';
 import { SafetySignGraphic } from './SafetySignGraphic';
-import type { LearnerMode } from '../types';
+import type { InstructorLanguage, LearnerMode } from '../types';
 
 interface VaultViewProps {
   learnerMode: LearnerMode;
+  instructorLanguage: InstructorLanguage;
 }
 
 type VaultSubTab = 'limits' | 'acronyms' | 'signs' | 'fire' | 'checker';
 
-export function VaultView({ learnerMode }: VaultViewProps) {
+export function VaultView({ learnerMode, instructorLanguage }: VaultViewProps) {
   const [subTab, setSubTab] = useState<VaultSubTab>('limits');
   const [search, setSearch] = useState('');
   const [limitCategory, setLimitCategory] = useState<string>('ALL');
@@ -171,6 +174,22 @@ export function VaultView({ learnerMode }: VaultViewProps) {
           </div>
         )}
       </div>
+
+      <MentorNoteBox
+        language={instructorLanguage}
+        title={`Ustad / HSE Mentor Note (Roman Urdu) · ${
+          subTab === 'limits'
+            ? 'Legal Limits & Numbers'
+            : subTab === 'acronyms'
+            ? 'Acronyms'
+            : subTab === 'signs'
+            ? 'ISO 7010 Signs'
+            : subTab === 'fire'
+            ? 'Fire Classes'
+            : 'Threshold Checker'
+        }`}
+        note={ROMAN_URDU_VAULT_TABS[subTab]}
+      />
 
       {/* LEGAL LIMITS CARDS + TABLE */}
       {subTab === 'limits' && (

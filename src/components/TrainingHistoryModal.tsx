@@ -19,6 +19,7 @@ import { EXAM_SCENARIOS } from '../data/examData';
 import { evaluateIg2LiveChecks } from '../data/ig2Data';
 import { computeReadinessMetrics } from '../data/masteryData';
 import { SYLLABUS_ELEMENTS } from '../data/syllabusData';
+import { buildExamRomanUrduFeedback } from '../services/localGraderService';
 import { exportProgressJson, importProgressJson } from '../services/storageService';
 import type { AppProgressState, ExamScenario, InstructorLanguage } from '../types';
 import { MentorNoteBox } from './MentorNoteBox';
@@ -518,7 +519,7 @@ export function TrainingHistoryModal({
                             </span>
                             {log.hasAiGrades && (
                               <span className="rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-semibold text-[#0284C7]">
-                                AI Graded
+                                Rubric Graded
                               </span>
                             )}
                           </div>
@@ -581,7 +582,7 @@ export function TrainingHistoryModal({
                                   </div>
                                   <div className="font-mono text-xs font-bold tabular-nums text-[#0F172A]">
                                     {aiGrade
-                                      ? `${aiGrade.marksAwarded}/${task.marks} marks (AI)`
+                                      ? `${aiGrade.marksAwarded}/${task.marks} marks (Graded)`
                                       : `${Math.min(task.marks, checked.length)}/${task.marks} marks (Self-check)`}
                                   </div>
                                 </div>
@@ -617,11 +618,14 @@ export function TrainingHistoryModal({
                                         {aiGrade.distinctionModelAnswer}
                                       </p>
                                     </div>
-                                    {aiGrade.romanUrduFeedback && (
+                                    {instructorLanguage === 'roman-urdu' && (
                                       <MentorNoteBox
                                         language={instructorLanguage}
-                                        title="Examiner Coach Feedback (Roman Urdu)"
-                                        note={aiGrade.romanUrduFeedback}
+                                        title="Roman Urdu Examiner Mentor Feedback"
+                                        note={
+                                          aiGrade.romanUrduFeedback ||
+                                          buildExamRomanUrduFeedback(task, aiGrade)
+                                        }
                                         compact
                                       />
                                     )}
@@ -669,7 +673,7 @@ export function TrainingHistoryModal({
                         </span>
                         {doc.lastAiAudit && (
                           <span className="rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0284C7]">
-                            AI Audit: {doc.lastAiAudit.totalScore}/{doc.lastAiAudit.maxScore}
+                            Audit: {doc.lastAiAudit.totalScore}/{doc.lastAiAudit.maxScore}
                           </span>
                         )}
                       </div>

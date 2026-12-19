@@ -36,7 +36,10 @@ import {
 } from '../data/ig2Data';
 import { IG2_SAMPLE_TEMPLATES } from '../data/ig2Templates';
 import { ROMAN_URDU_IG2_PARTS } from '../data/romanUrduMentorData';
-import { auditIg2AssessmentLocal } from '../services/localGraderService';
+import {
+  auditIg2AssessmentLocal,
+  buildIg2RomanUrduFeedback,
+} from '../services/localGraderService';
 import type {
   AppProgressState,
   HierarchyControlType,
@@ -789,11 +792,14 @@ export function RiskAssessmentBuilder({
                   </ul>
                 </div>
               </div>
-              {activeDoc.lastAiAudit.romanUrduFeedback && (
+              {instructorLanguage === 'roman-urdu' && (
                 <MentorNoteBox
                   language={instructorLanguage}
-                  title="Examiner Coach Feedback (Roman Urdu)"
-                  note={activeDoc.lastAiAudit.romanUrduFeedback}
+                  title="Roman Urdu Examiner Mentor Feedback"
+                  note={
+                    activeDoc.lastAiAudit.romanUrduFeedback ||
+                    buildIg2RomanUrduFeedback(activeDoc, activeDoc.lastAiAudit)
+                  }
                 />
               )}
             </div>

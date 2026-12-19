@@ -353,6 +353,10 @@ export const ROMAN_URDU_COMMAND_WORDS: Record<string, string> = {
     'Justify mein mazboot daleel (Moral, Legal, Financial aur evidence) de kar apni recommendation ko defend karein.',
   Comment:
     'Comment mein apni expert raye dein — kya theek chal raha hai, kya ghalat hai aur uska nateeja kya hai.',
+  Assess:
+    'Assess mein khatre ya control ki taqat/kamzori ko tol kar faisla dein — kya kafi hai aur kya mazeed chahiye.',
+  State:
+    'State mein seedha, mukhtasar aur accurate fact likhein — bina lambi tafseel ke.',
 };
 
 export const ROMAN_URDU_IG2_PARTS: Record<1 | 2 | 3 | 4, string> = {
@@ -360,4 +364,45 @@ export const ROMAN_URDU_IG2_PARTS: Record<1 | 2 | 3 | 4, string> = {
   2: 'Ustad Tip (Part 2): Kam az kam 10 mukhtalif aur serious hazards 5+ categories mein likhein. Chhote-mote hazards (paper cut, stubbed toe) se AUTOMATIC REFERRAL ho sakta hai! Har hazard ko 5×5 = 25 rate na karein — realistic variation rakhein aur PPE ko akela control na chhorein.',
   3: 'Ustad Tip (Part 3): Apne Top 3 sabse khatarnak actions chunein. Har action ke liye teeno arguments — Moral (insani dard), Legal (ILO C155 / qanoon), aur Financial (downtime/fines/lost contract) — PLUS apni Likelihood × Severity rating ki wajah lazmi likhein.',
   4: 'Ustad Tip (Part 4): Sirf "next year review" likhna kaafi nahi! Early review triggers (accident, new machine, law change), workers tak baat pohanchane ke tareeqe (toolbox talks, noticeboard, induction) aur follow-up checks (inspections, LOLER/LEV logs) sab clear likhein.',
+};
+
+export const ROMAN_URDU_DASHBOARD_NOTE =
+  'Salam! Roman Urdu Mentor ON hai. Official NEBOSH headings, qanoon ke naam aur legal numbers English mein hi rahenge taake aap exam mein exact terminology likh sakein — aur neeche har screen par Ustad ki asaan Urdu guide milegi. Pehle Syllabus Elements 1–4 mukammal karein, phir GIC1 Exam Simulator aur GIC2 Risk Assessment Builder mein practice karein!';
+
+export const ROMAN_URDU_ELEMENTS: Record<string, string> = {
+  'el-1':
+    'Element 1 (Core Foundation): Is element se GIC1 exam mein hamesha Task 1–2 aate hain. Moral, Legal (ILO C155/R164), Financial (Direct vs Indirect costs), aur Contractor Management ko scenario quotes ke saath jorna seekhein.',
+  'el-2':
+    'Element 2 (Management System): PDCA cycle (Plan-Do-Check-Act), Policy ke 3 hisse (Intent, Organisation, Arrangements), aur SMART objectives exam mein bar-bar pooche jaate hain.',
+  'el-3':
+    'Element 3 (Risk & Culture): Ye sabse bada element hai! Safety culture, Human Factors (O-J-I), Risk Assessment (5 steps), ERICPD hierarchy, Permit-to-Work (4 sections) aur First Aid (3 Ps) ismein aate hain.',
+  'el-4':
+    'Element 4 (Check & Act): Active vs Reactive monitoring, Root Cause Incident Investigation (sirf "worker careless tha" mat likhein!), aur Internal vs External Audit ka farq lazmi samjhein.',
+  'el-5':
+    'Element 5 (Physical & Psychological Health): Noise (80/85/87 dB), HAV (2.5/5.0 m/s²), WBV (0.5/1.15 m/s²), Radiation (T-D-S) aur Stress ke 6 standards ke numbers bilkul pakke rat lein!',
+  'el-6':
+    'Element 6 (Musculoskeletal & Lifting): Ergonomics/DSE, Manual Handling ka formula TILE, aur Mechanical Lifting ke LOLER intervals (6 mahine people / 12 mahine goods) yaad rakhein.',
+  'el-7':
+    'Element 7 (Chemicals & COSHH): 4 entry routes (I-I-A-I), Acute vs Chronic, WEL, Asbestos, Legionella (20–45°C danger zone!) aur LEV ka 14-month thorough test exam favorite hain.',
+  'el-8':
+    'Element 8 (General Workplace): Welfare facilities, Working at Height (Avoid → Prevent → Mitigate, Ladder 1:4), Confined Spaces (gas test + rescue), aur Forklift/Pedestrian steel barrier segregation.',
+  'el-9':
+    'Element 9 (Work Equipment): Machinery ke 5 mechanical hazards, 4 types of guards (Fixed/Interlocked/Adjustable/Trip), aur maintenance ke dauran LOTO (Isolate-Lock-Tag-Verify).',
+  'el-10':
+    'Element 10 (Fire Safety): Fire Triangle, Classes A/B/C/D/F + colour bands (Red/Cream/Black/Blue/Yellow), Escape Routes (unlocked!), aur PEEP for disabled workers.',
+  'el-11':
+    'Element 11 (Electricity): 50mA bhi jaanlewa ho sakta hai! 110V CTE (55V earth), RCD 30mA/30ms (shock se insaan bachata hai), aur PAT testing ki 3 layers lazmi yaad rakhein.',
+};
+
+export const ROMAN_URDU_VAULT_TABS: Record<'limits' | 'acronyms' | 'signs' | 'fire' | 'checker', string> = {
+  limits:
+    'Ustad Tip (Legal Numbers): In numbers ko exam mein bilkul exact English units ke saath likhein — Noise 80/85/87 dB(A), HAV 2.5/5.0 m/s², WBV 0.5/1.15 m/s², RCD 30mA/30ms, LOLER 6/12 months, LEV 14 months!',
+  acronyms:
+    'Ustad Tip (Acronyms): Har acronym ko English headings bana kar exam mein likhein — PDCA, SMART, SREDIM, ERICPD, TILE, LOTO aur 3 Ps se answer clean aur high-scoring banta hai.',
+  signs:
+    'Ustad Tip (ISO 7010 Signs): Asaan trick yaad rakhein — Gol (Circle) = behaviour (Red = Mana/Stop, Blue = Lazmi/PPE), Tikon (Triangle) = Khatra/Warning, Chaukhor (Square) = Safe/First-Aid/Fire location.',
+  fire:
+    'Ustad Tip (Fire Classes): Bijli (Electrical) aur Cooking Oil (Class F) par PAANI (Water) hargiz mat daalein — jaan ja sakti hai! Live electrical ke liye Black band CO2 use karein.',
+  checker:
+    'Ustad Tip (Live Threshold Checker): Koi bhi site reading (dB, m/s², mA/ms) yahan daal kar foran dekhein ke legal limit cross hui hai ya nahi — IG2 Part 2 aur exam revision ke liye zabardast tool hai!',
 };

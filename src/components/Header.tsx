@@ -63,7 +63,11 @@ export function Header({
         <div
           role="group"
           aria-label="Instructor language switcher"
-          className="inline-flex shrink-0 items-center rounded-lg bg-slate-100 p-1 border border-slate-200"
+          className={`inline-flex shrink-0 items-center rounded-lg p-1 border transition-colors ${
+            instructorLanguage === 'roman-urdu'
+              ? 'bg-sky-50 border-[#0284C7]/60'
+              : 'bg-slate-100 border-slate-200'
+          }`}
         >
           <button
             type="button"
@@ -84,14 +88,21 @@ export function Header({
             onClick={() => onChangeLanguage('roman-urdu')}
             aria-pressed={instructorLanguage === 'roman-urdu'}
             title="English + Roman Urdu Instructor (Ustad Mentor)"
-            className={`inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               instructorLanguage === 'roman-urdu'
-                ? 'bg-[#1E3A8A] text-white shadow-xs'
+                ? 'bg-[#0284C7] text-white shadow-xs ring-1 ring-[#1E3A8A]/20'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span className="hidden sm:inline">Roman Urdu</span>
-            <span className="sm:hidden">UR</span>
+            {instructorLanguage === 'roman-urdu' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shrink-0" aria-hidden="true" />
+            )}
+            <span className="hidden md:inline">
+              {instructorLanguage === 'roman-urdu' ? 'Roman Urdu Mentor: ON' : 'Roman Urdu'}
+            </span>
+            <span className="md:hidden">
+              {instructorLanguage === 'roman-urdu' ? 'UR: ON' : 'UR'}
+            </span>
           </button>
         </div>
 
