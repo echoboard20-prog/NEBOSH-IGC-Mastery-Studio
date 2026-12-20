@@ -10,6 +10,7 @@ import { Sidebar } from './components/Sidebar';
 import { SyllabusView } from './components/SyllabusView';
 import { TrainingHistoryModal } from './components/TrainingHistoryModal';
 import { VaultView } from './components/VaultView';
+import { VideoCourseModule } from './components/VideoCourseModule';
 import { computeReadinessMetrics } from './data/masteryData';
 import {
   addCustomExamScenario,
@@ -29,9 +30,12 @@ import {
   toggleStudyDrillCompleted,
   toggleStudyDrillRubricPoint,
   toggleSubTopicComplete,
+  toggleWatchedVideoChapter,
   updateExamAttempt,
   updateInstructorLanguage,
   updateLearnerMode,
+  updateVideoBookmark,
+  updateVideoStudyNotes,
 } from './services/storageService';
 import type {
   AppProgressState,
@@ -134,6 +138,18 @@ export default function App() {
 
   const handleDeleteCustomScenario = (scenarioId: string) => {
     setProgress((prev) => deleteCustomExamScenario(prev, scenarioId));
+  };
+
+  const handleToggleWatchedChapter = (chapterId: string) => {
+    setProgress((prev) => toggleWatchedVideoChapter(prev, chapterId));
+  };
+
+  const handleUpdateVideoBookmark = (timestamp: string) => {
+    setProgress((prev) => updateVideoBookmark(prev, timestamp));
+  };
+
+  const handleUpdateVideoNotes = (notes: string) => {
+    setProgress((prev) => updateVideoStudyNotes(prev, notes));
   };
 
   const handleSaveRiskDoc = (doc: RiskAssessmentDoc) => {
@@ -271,6 +287,18 @@ export default function App() {
               onToggleDrillComplete={handleToggleDrillComplete}
               onToggleDrillRubric={handleToggleDrillRubric}
               onRecordScenario={handleRecordScenario}
+            />
+          )}
+
+          {activeTab === 'video' && (
+            <VideoCourseModule
+              progress={progress}
+              learnerMode={progress.learnerMode}
+              instructorLanguage={instructorLanguage}
+              onToggleWatchedChapter={handleToggleWatchedChapter}
+              onUpdateBookmark={handleUpdateVideoBookmark}
+              onUpdateNotes={handleUpdateVideoNotes}
+              onJumpToElement={handleJumpToElement}
             />
           )}
 

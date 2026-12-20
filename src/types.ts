@@ -2,7 +2,7 @@ export type LearnerMode = 'beginner' | 'pro';
 
 export type InstructorLanguage = 'en' | 'roman-urdu';
 
-export type NavTab = 'dashboard' | 'syllabus' | 'exam' | 'risk' | 'vault';
+export type NavTab = 'dashboard' | 'syllabus' | 'video' | 'exam' | 'risk' | 'vault';
 
 export type ConfidenceLevel = 'none' | 'low' | 'medium' | 'high';
 
@@ -311,6 +311,9 @@ export interface AppProgressState {
   customExamScenarios?: ExamScenario[];
   riskAssessments: RiskAssessmentDoc[];
   activeRiskDocId: string | null;
+  watchedVideoChapters?: string[];
+  videoBookmarkTimestamp?: string;
+  videoStudyNotes?: string;
   studyStreakDays: number;
   lastActiveDate: string;
   totalStudySessions: number;

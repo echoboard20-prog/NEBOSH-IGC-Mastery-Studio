@@ -164,6 +164,9 @@ export function getDefaultState(): AppProgressState {
     customExamScenarios: [],
     riskAssessments: [starterRiskAssessment],
     activeRiskDocId: starterRiskAssessment.id,
+    watchedVideoChapters: [],
+    videoBookmarkTimestamp: '',
+    videoStudyNotes: '',
     studyStreakDays: 1,
     lastActiveDate: todayISO(),
     totalStudySessions: 1,
@@ -223,6 +226,15 @@ function normalizeState(parsed: Partial<AppProgressState>): AppProgressState {
       typeof parsed.activeRiskDocId === 'string'
         ? parsed.activeRiskDocId
         : defaults.activeRiskDocId,
+    watchedVideoChapters: Array.isArray(parsed.watchedVideoChapters)
+      ? parsed.watchedVideoChapters.filter((id): id is string => typeof id === 'string')
+      : [],
+    videoBookmarkTimestamp:
+      typeof parsed.videoBookmarkTimestamp === 'string'
+        ? parsed.videoBookmarkTimestamp
+        : '',
+    videoStudyNotes:
+      typeof parsed.videoStudyNotes === 'string' ? parsed.videoStudyNotes : '',
     studyStreakDays:
       typeof parsed.studyStreakDays === 'number' ? parsed.studyStreakDays : 1,
     lastActiveDate:
@@ -500,6 +512,38 @@ export function deleteCustomExamScenario(
   return next;
 }
 
+export function toggleWatchedVideoChapter(
+  state: AppProgressState,
+  chapterId: string
+): AppProgressState {
+  const existing = state.watchedVideoChapters ?? [];
+  const exists = existing.includes(chapterId);
+  const watchedVideoChapters = exists
+    ? existing.filter((id) => id !== chapterId)
+    : [...existing, chapterId];
+  const next = { ...state, watchedVideoChapters };
+  saveProgress(next);
+  return next;
+}
+
+export function updateVideoBookmark(
+  state: AppProgressState,
+  timestamp: string
+): AppProgressState {
+  const next = { ...state, videoBookmarkTimestamp: timestamp };
+  saveProgress(next);
+  return next;
+}
+
+export function updateVideoStudyNotes(
+  state: AppProgressState,
+  notes: string
+): AppProgressState {
+  const next = { ...state, videoStudyNotes: notes };
+  saveProgress(next);
+  return next;
+}
+
 export function exportProgressJson(state: AppProgressState): string {
   return JSON.stringify(state, null, 2);
 }
@@ -531,6 +575,9 @@ export function resetAllProgress(): AppProgressState {
     customExamScenarios: [],
     riskAssessments: [starterRiskAssessment],
     activeRiskDocId: starterRiskAssessment.id,
+    watchedVideoChapters: [],
+    videoBookmarkTimestamp: '',
+    videoStudyNotes: '',
     studyStreakDays: 1,
     lastActiveDate: todayISO(),
     totalStudySessions: 1,

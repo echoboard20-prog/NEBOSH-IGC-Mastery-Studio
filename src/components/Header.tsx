@@ -14,6 +14,7 @@ interface HeaderProps {
 const TAB_TITLES: Record<NavTab, { section: string; title: string }> = {
   dashboard: { section: 'Overview', title: 'Study Dashboard' },
   syllabus: { section: 'Elements 1–11', title: 'Syllabus Mastery' },
+  video: { section: 'Urdu/Hindi Lecture', title: '12-Hour Video Masterclass' },
   exam: { section: 'Unit GIC1 / IG1', title: 'Exam Simulator' },
   risk: { section: 'Unit GIC2 / IG2', title: 'Risk Assessment Builder' },
   vault: { section: 'Reference', title: 'Quick Reference Vault' },

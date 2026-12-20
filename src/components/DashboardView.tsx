@@ -5,12 +5,14 @@ import {
   FileSpreadsheet,
   History,
   Library,
+  PlayCircle,
   ShieldCheck,
 } from 'lucide-react';
 import { SYLLABUS_ELEMENTS } from '../data/syllabusData';
 import { computeReadinessMetrics } from '../data/masteryData';
 import { EXAM_SCENARIOS } from '../data/examData';
 import { ROMAN_URDU_DASHBOARD_NOTE } from '../data/romanUrduMentorData';
+import { VIDEO_COURSE_CHAPTERS } from './VideoCourseModule';
 import { MentorNoteBox } from './MentorNoteBox';
 import type { AppProgressState, InstructorLanguage, LearnerMode, NavTab } from '../types';
 
@@ -140,6 +142,14 @@ export function DashboardView({
               >
                 <span>Continue Element {nextFocusElement.number}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('video')}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#1E3A8A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F172A] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <PlayCircle className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                12-Hour Video Course
               </button>
               <button
                 type="button"
@@ -368,7 +378,24 @@ export function DashboardView({
       </section>
 
       {/* Quick Study Tools Row */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <button
+          type="button"
+          onClick={() => onNavigate('video')}
+          className="rounded-xl border border-slate-200 bg-white p-5 text-left hover:border-[#0284C7] transition-colors cursor-pointer"
+        >
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <PlayCircle className="h-5 w-5 text-[#0284C7]" aria-hidden="true" />
+            <span className="font-mono text-[11px] font-semibold tabular-nums text-sky-700 bg-sky-50 border border-sky-200 rounded px-1.5 py-0.5">
+              {(progress.watchedVideoChapters ?? []).length}/{VIDEO_COURSE_CHAPTERS.length}
+            </span>
+          </div>
+          <h4 className="font-display text-sm font-bold text-[#0F172A]">12-Hour Video Masterclass</h4>
+          <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+            Full Urdu/Hindi lecture with 17 Element 1–11 timestamp jumpers, resume bookmark, and revision notes.
+          </p>
+        </button>
+
         <button
           type="button"
           onClick={() => onNavigate('exam')}

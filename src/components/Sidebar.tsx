@@ -6,6 +6,7 @@ import {
   Home,
   LayoutDashboard,
   Library,
+  PlayCircle,
   Settings,
   ShieldCheck,
   X,
@@ -28,6 +29,7 @@ interface SidebarProps {
 const NAV_ITEMS: { id: NavTab; label: string; shortMeta: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Study Dashboard', shortMeta: 'Overview', icon: LayoutDashboard },
   { id: 'syllabus', label: 'Syllabus Mastery', shortMeta: 'Elements 1–11', icon: BookOpen },
+  { id: 'video', label: '12-Hour Video Course', shortMeta: 'Urdu/Hindi Lecture', icon: PlayCircle },
   { id: 'exam', label: 'GIC1/IG1 Exam Simulator', shortMeta: 'Open-Book Tasks', icon: ClipboardCheck },
   { id: 'risk', label: 'GIC2/IG2 Risk Builder', shortMeta: '5×5 Matrix', icon: FileSpreadsheet },
   { id: 'vault', label: 'Quick Reference Vault', shortMeta: 'Limits & Acronyms', icon: Library },
